@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8">
+  <title>Export Author Comments</title>
+  <style>
+    body {
+      font-family: "Noto Sans Sinhala", "Iskoola Pota", Arial, sans-serif;
+      line-height: 1.7;
+      max-width: 820px;
+      margin: 20px auto;
+      padding: 20px;
+      color: #111;
+    }
+    .toolbar {
+      text-align: center;
+      margin-bottom: 20px;
+      padding: 12px;
+      background: #f0f2f5;
+      border-radius: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+    .toolbar button, .toolbar label {
+      color: #fff;
+      padding: 9px 14px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      display: inline-block;
+      font-family: inherit;
+    }
+    .btn-upload { background: #546e7a; }
+    .btn-pdf { background: #1877f2; }
+    .btn-word { background: #2b579a; }
+    .btn-md { background: #2e7d32; }
+    .toolbar button:hover, .toolbar label:hover { opacity: 0.9; }
+    .toolbar input[type="file"] { display: none; }
+    h1 {
+      text-align: center;
+      border-bottom: 2px solid #333;
+      padding-bottom: 10px;
+      font-size: 20px;
+    }
+    .post-screenshot {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .post-screenshot img {
+      max-width: 100%;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+    }
+    .comment-box {
+      border-bottom: 1px solid #ccc;
+      padding: 16px 0;
+      white-space: pre-wrap;
+      page-break-inside: avoid;
+    }
+    @media print {
+      .toolbar { display: none !important; }
+      body { margin: 0; padding: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <label class="btn-upload">
+      📷 Screenshot දාන්න
+      <input type="file" id="ssUpload" accept="image/*">
+    </label>
+    <button id="printBtn" class="btn-pdf">🖨️ Print / PDF</button>
+    <button id="wordBtn" class="btn-word">📘 Word (.doc)</button>
+    <button id="mdBtn" class="btn-md">📝 Markdown (.md)</button>
+  </div>
+
+  <h1 id="docTitle">Facebook Author Comments</h1>
+  <div class="post-screenshot" id="ssContainer"></div>
+  <div id="commentsContainer"></div>
+
+  <script src="print.js"></script>
+</body>
+</html>

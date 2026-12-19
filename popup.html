@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      width: 300px;
+      padding: 14px;
+      font-family: "Noto Sans Sinhala", "Iskoola Pota", Arial, sans-serif;
+      background: #f8f9fa;
+      margin: 0;
+    }
+    h3 { margin: 0 0 10px 0; font-size: 15px; color: #1877f2; text-align: center; }
+    .tabs {
+      display: flex;
+      margin-bottom: 12px;
+      border-bottom: 2px solid #ddd;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 8px;
+      background: transparent;
+      border: none;
+      font-size: 13px;
+      font-weight: bold;
+      color: #555;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -2px;
+    }
+    .tab-btn.active {
+      color: #1877f2;
+      border-bottom-color: #1877f2;
+    }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    label { font-size: 12px; display: block; margin-bottom: 4px; color: #333; }
+    input[type="text"], input[type="number"] {
+      width: 100%;
+      padding: 7px;
+      box-sizing: border-box;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      margin-bottom: 10px;
+      color: #333;
+    }
+    button.action-btn {
+      width: 100%;
+      padding: 10px;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 13px;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+    .btn-green { background: #2e7d32; }
+    .btn-green:hover { background: #1b5e20; }
+    .btn-green:disabled { background: #81c784; cursor: not-allowed; }
+    .btn-blue { background: #1877f2; margin-bottom: 0; }
+    .btn-blue:hover { background: #145dbf; }
+    #status { margin-top: 8px; font-size: 12px; color: #333; text-align: center; }
+  </style>
+</head>
+<body>
+  <h3>FB Extractor → PDF / Word / MD</h3>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="commentsTab">💬 Comments</button>
+    <button class="tab-btn" data-tab="seriesTab">📚 Post Series</button>
+  </div>
+
+  <!-- TAB 1: Single Post Author Comments -->
+  <div id="commentsTab" class="tab-content active">
+    <label for="authorName">Author Name (හිස්ව තිබුණොත් ස්වයංක්‍රීයව සොයයි):</label>
+    <input type="text" id="authorName" placeholder="උදා: Note Kokka නෝට් කොක්ක">
+    <button id="autoScrollBtn" class="action-btn btn-green">⬇️ 1. Comments ඔක්කොම Load කරන්න</button>
+    <button id="extractBtn" class="action-btn btn-blue">📄 2. Comments වෙන් කරන්න</button>
+  </div>
+
+  <!-- TAB 2: Profile / Page Post Series -->
+  <div id="seriesTab" class="tab-content">
+    <label for="seriesKeyword">Keyword Filter (Series එකේ පොදු වචනය):</label>
+    <input type="text" id="seriesKeyword" placeholder="උදා: Part, කොටස, Export Business">
+    <label for="maxScrolls">Scroll වට ගණන (වැඩි posts සඳහා වැඩි කරන්න):</label>
+    <input type="number" id="maxScrolls" value="15" min="1" max="60">
+    <div class="checkbox-row">
+      <input type="checkbox" id="reverseOrder" checked>
+      <label for="reverseOrder" style="margin:0;">පරණ post එකේ ඉඳන් අලුත් එකට සකසන්න</label>
+    </div>
+    <button id="extractSeriesBtn" class="action-btn btn-blue">🚀 Series එක Load කර Export කරන්න</button>
+  </div>
+
+  <div id="status"></div>
+  <script src="popup.js"></script>
+</body>
+</html>

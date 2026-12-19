@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "FB Author Comments to PDF",
+  "version": "1.1",
+  "description": "Extract only the post author's comments from Facebook and export cleanly as PDF, Word, or Markdown.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "icons": {
+    "128": "icon.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Extract Author Comments",
+    "default_icon": {
+      "128": "icon.png"
+    }
+  }
+}

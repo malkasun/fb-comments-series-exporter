@@ -1,3 +1,86 @@
+const I18N = {
+  en: {
+    tabComments: "💬 Comments",
+    tabSeries: "📚 Post Series",
+    lblAuthor: "Author Name (optional – auto-detected if blank):",
+    phAuthor: "e.g. Page or Author Name",
+    btnScroll: "⬇️ 1. Auto-Scroll & Load All Comments",
+    btnExtract: "📄 2. Extract Author Comments",
+    lblKeyword: "Keyword Filter (common word in the series):",
+    phKeyword: "e.g. Part, Episode, Guide",
+    lblMaxScrolls: "Scroll Rounds (increase for more posts):",
+    lblReverse: "Sort oldest to newest",
+    btnSeries: "🚀 Load & Export Post Series",
+    msgLoadingComments: "Loading comments... (please keep popup open)",
+    msgScrollDone: (n) => `Done! (${n} buttons clicked). Now click step 2.`,
+    msgFindingComments: "Extracting comments...",
+    msgNoComments: "No author comments found!",
+    msgLoadingSeries: "Scrolling & loading posts... (please keep popup open)",
+    msgNoSeries: "No matching posts found! Try changing the keyword or scroll count.",
+    msgOpenPost: "Please open a Facebook post and try again.",
+    msgOpenProfile: "Please open a Facebook Profile/Page and try again."
+  },
+  si: {
+    tabComments: "💬 Comments",
+    tabSeries: "📚 Post Series",
+    lblAuthor: "Author Name (හිස්ව තිබුණොත් ස්වයංක්‍රීයව සොයයි):",
+    phAuthor: "උදා: Page හෝ Author නම",
+    btnScroll: "⬇️ 1. Comments ඔක්කොම Load කරන්න",
+    btnExtract: "📄 2. Comments වෙන් කරන්න",
+    lblKeyword: "Keyword Filter (Series එකේ පොදු වචනය):",
+    phKeyword: "උදා: Part, කොටස, Export Business",
+    lblMaxScrolls: "Scroll වට ගණන (වැඩි posts සඳහා වැඩි කරන්න):",
+    lblReverse: "පරණ post එකේ ඉඳන් අලුත් එකට සකසන්න",
+    btnSeries: "🚀 Series එක Load කර Export කරන්න",
+    msgLoadingComments: "Comments load වෙමින් පවතී... (popup එක close නොකරන්න)",
+    msgScrollDone: (n) => `සාර්ථකයි! (Buttons ${n}ක් click කළා). දැන් 2 වන button එක ඔබන්න.`,
+    msgFindingComments: "Comments සොයමින් පවතී...",
+    msgNoComments: "Author comments හමු වුණේ නැහැ!",
+    msgLoadingSeries: "Profile එක scroll කර posts load කරමින් පවතී... (popup එක close නොකරන්න)",
+    msgNoSeries: "ගැළපෙන posts හමු වුණේ නැහැ! Keyword එක හෝ Scroll ගණන වෙනස් කර බලන්න.",
+    msgOpenPost: "Facebook post එකක් open කර නැවත උත්සාහ කරන්න.",
+    msgOpenProfile: "Facebook Profile/Page එකක් open කර නැවත උත්සාහ කරන්න."
+  }
+};
+
+let currentLang = "en";
+
+function applyLanguage(lang) {
+  currentLang = I18N[lang] ? lang : "en";
+  const t = I18N[currentLang];
+
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.lang === currentLang);
+  });
+
+  document.getElementById('tabComments').textContent = t.tabComments;
+  document.getElementById('tabSeries').textContent = t.tabSeries;
+  document.getElementById('lblAuthor').textContent = t.lblAuthor;
+  document.getElementById('authorName').placeholder = t.phAuthor;
+  document.getElementById('autoScrollBtn').textContent = t.btnScroll;
+  document.getElementById('extractBtn').textContent = t.btnExtract;
+  document.getElementById('lblKeyword').textContent = t.lblKeyword;
+  document.getElementById('seriesKeyword').placeholder = t.phKeyword;
+  document.getElementById('lblMaxScrolls').textContent = t.lblMaxScrolls;
+  document.getElementById('lblReverse').textContent = t.lblReverse;
+  document.getElementById('extractSeriesBtn').textContent = t.btnSeries;
+  document.getElementById('status').textContent = '';
+}
+
+// Load saved language preference
+chrome.storage.local.get('uiLang', (res) => {
+  applyLanguage(res.uiLang || 'en');
+});
+
+// Language switcher buttons
+document.querySelectorAll('.lang-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const lang = btn.dataset.lang;
+    chrome.storage.local.set({ uiLang: lang });
+    applyLanguage(lang);
+  });
+});
+
 // Tab Switching
 document.querySelectorAll('.tab-btn').forEach(btn => {
   btn.addEventListener('click', () => {
@@ -15,10 +98,11 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
 document.getElementById('autoScrollBtn').addEventListener('click', async () => {
   const statusEl = document.getElementById('status');
   const scrollBtn = document.getElementById('autoScrollBtn');
+  const t = I18N[currentLang];
 
   scrollBtn.disabled = true;
   statusEl.style.color = '#1877f2';
-  statusEl.textContent = "Comments load වෙමින් පවතී... (රැඳී සිටින්න)";
+  statusEl.textContent = t.msgLoadingComments;
 
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
 
@@ -29,20 +113,22 @@ document.getElementById('autoScrollBtn').addEventListener('click', async () => {
     scrollBtn.disabled = false;
     if (chrome.runtime.lastError || !results || !results[0]?.result) {
       statusEl.style.color = '#d93025';
-      statusEl.textContent = "Facebook post එකක් open කර නැවත උත්සාහ කරන්න.";
+      statusEl.textContent = t.msgOpenPost;
       return;
     }
     const res = results[0].result;
     statusEl.style.color = '#2e7d32';
-    statusEl.textContent = `සාර්ථකයි! (Buttons ${res.clicked}ක් click කළා). දැන් 2 වන button එක ඔබන්න.`;
+    statusEl.textContent = t.msgScrollDone(res.clicked);
   });
 });
 
 document.getElementById('extractBtn').addEventListener('click', async () => {
   const statusEl = document.getElementById('status');
   const customAuthor = document.getElementById('authorName').value.trim();
+  const t = I18N[currentLang];
+
   statusEl.style.color = '#1877f2';
-  statusEl.textContent = "Comments සොයමින් පවතී...";
+  statusEl.textContent = t.msgFindingComments;
 
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
 
@@ -53,14 +139,14 @@ document.getElementById('extractBtn').addEventListener('click', async () => {
   }, async (results) => {
     if (chrome.runtime.lastError || !results || !results[0]?.result) {
       statusEl.style.color = '#d93025';
-      statusEl.textContent = "Facebook post එකක් open කර නැවත උත්සාහ කරන්න.";
+      statusEl.textContent = t.msgOpenPost;
       return;
     }
 
     const data = results[0].result;
     if (!data.comments || data.comments.length === 0) {
       statusEl.style.color = '#d93025';
-      statusEl.textContent = "Author comments හමු වුණේ නැහැ!";
+      statusEl.textContent = t.msgNoComments;
       return;
     }
 
@@ -78,10 +164,11 @@ document.getElementById('extractSeriesBtn').addEventListener('click', async () =
   const keyword = document.getElementById('seriesKeyword').value.trim();
   const maxScrolls = parseInt(document.getElementById('maxScrolls').value, 10) || 15;
   const reverseOrder = document.getElementById('reverseOrder').checked;
+  const t = I18N[currentLang];
 
   btn.disabled = true;
   statusEl.style.color = '#1877f2';
-  statusEl.textContent = "Profile එක scroll කර posts load කරමින් පවතී... (popup එක close නොකරන්න)";
+  statusEl.textContent = t.msgLoadingSeries;
 
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
 
@@ -93,14 +180,14 @@ document.getElementById('extractSeriesBtn').addEventListener('click', async () =
     btn.disabled = false;
     if (chrome.runtime.lastError || !results || !results[0]?.result) {
       statusEl.style.color = '#d93025';
-      statusEl.textContent = "Facebook Profile/Page එකක් open කර නැවත උත්සාහ කරන්න.";
+      statusEl.textContent = t.msgOpenProfile;
       return;
     }
 
     const data = results[0].result;
     if (!data.comments || data.comments.length === 0) {
       statusEl.style.color = '#d93025';
-      statusEl.textContent = "ගැළපෙන posts හමු වුණේ නැහැ! Keyword එක හෝ Scroll ගණන වෙනස් කර බලන්න.";
+      statusEl.textContent = t.msgNoSeries;
       return;
     }
 
@@ -232,7 +319,6 @@ async function extractPostSeries(keyword, maxScrolls, reverseOrder) {
     });
   };
 
-  // Profile/Page එක පහළට scroll කරමින් posts load කිරීම
   for (let i = 0; i < maxScrolls; i++) {
     expandSeeMore();
     window.scrollTo(0, document.body.scrollHeight);
@@ -259,7 +345,6 @@ async function extractPostSeries(keyword, maxScrolls, reverseOrder) {
     if (!seen.has(key)) {
       seen.add(key);
 
-      // මෙම post එකට අදාළ ප්‍රධාන image එක සොයාගැනීම
       let postImg = null;
       const postContainer = node.closest('[role="article"]') || node.parentElement?.parentElement?.parentElement?.parentElement;
       if (postContainer) {
@@ -276,7 +361,6 @@ async function extractPostSeries(keyword, maxScrolls, reverseOrder) {
     }
   }
 
-  // පරණ post එකේ ඉඳන් අලුත් එකට reverse කිරීම
   if (reverseOrder) {
     items = items.reverse();
   }
@@ -284,6 +368,6 @@ async function extractPostSeries(keyword, maxScrolls, reverseOrder) {
   return {
     title: keyword ? `${pageTitle} - ${keyword} (${items.length} Posts)` : `${pageTitle} - Post Series (${items.length} Posts)`,
     postImage: null,
-    comments: items // දැන් මෙතන text + image object එකක් යනවා
+    comments: items
   };
 }

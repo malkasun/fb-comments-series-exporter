@@ -1,16 +1,41 @@
 <!DOCTYPE html>
-<html lang="si">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <style>
     body {
-      width: 300px;
+      width: 310px;
       padding: 14px;
-      font-family: "Noto Sans Sinhala", "Iskoola Pota", Arial, sans-serif;
+      font-family: "Segoe UI", "Noto Sans Sinhala", "Iskoola Pota", Arial, sans-serif;
       background: #f8f9fa;
       margin: 0;
     }
-    h3 { margin: 0 0 10px 0; font-size: 15px; color: #1877f2; text-align: center; }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    h3 { margin: 0; font-size: 14px; color: #1877f2; }
+    .lang-toggle {
+      display: flex;
+      border: 1px solid #1877f2;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+    .lang-btn {
+      padding: 3px 7px;
+      font-size: 11px;
+      font-weight: bold;
+      border: none;
+      background: #fff;
+      color: #1877f2;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: #1877f2;
+      color: #fff;
+    }
     .tabs {
       display: flex;
       margin-bottom: 12px;
@@ -71,35 +96,50 @@
   </style>
 </head>
 <body>
-  <h3>FB Extractor → PDF / Word / MD</h3>
+  <div class="header">
+    <h3 id="appTitle">FB Exporter → PDF / Word / MD</h3>
+    <div class="lang-toggle">
+      <button class="lang-btn active" data-lang="en">EN</button>
+      <button class="lang-btn" data-lang="si">සිං</button>
+    </div>
+  </div>
 
   <div class="tabs">
-    <button class="tab-btn active" data-tab="commentsTab">💬 Comments</button>
-    <button class="tab-btn" data-tab="seriesTab">📚 Post Series</button>
+    <button class="tab-btn active" data-tab="commentsTab" id="tabComments">💬 Comments</button>
+    <button class="tab-btn" data-tab="seriesTab" id="tabSeries">📚 Post Series</button>
   </div>
 
   <!-- TAB 1: Single Post Author Comments -->
   <div id="commentsTab" class="tab-content active">
-    <label for="authorName">Author Name (හිස්ව තිබුණොත් ස්වයංක්‍රීයව සොයයි):</label>
-    <input type="text" id="authorName" placeholder="උදා: Note Kokka නෝට් කොක්ක">
-    <button id="autoScrollBtn" class="action-btn btn-green">⬇️ 1. Comments ඔක්කොම Load කරන්න</button>
-    <button id="extractBtn" class="action-btn btn-blue">📄 2. Comments වෙන් කරන්න</button>
+    <label for="authorName" id="lblAuthor">Author Name (optional – auto-detected if blank):</label>
+    <input type="text" id="authorName" placeholder="e.g. Page or Author Name">
+    <button id="autoScrollBtn" class="action-btn btn-green">⬇️ 1. Auto-Scroll & Load All Comments</button>
+    <button id="extractBtn" class="action-btn btn-blue">📄 2. Extract Author Comments</button>
   </div>
 
   <!-- TAB 2: Profile / Page Post Series -->
   <div id="seriesTab" class="tab-content">
-    <label for="seriesKeyword">Keyword Filter (Series එකේ පොදු වචනය):</label>
-    <input type="text" id="seriesKeyword" placeholder="උදා: Part, කොටස, Export Business">
-    <label for="maxScrolls">Scroll වට ගණන (වැඩි posts සඳහා වැඩි කරන්න):</label>
+    <label for="seriesKeyword" id="lblKeyword">Keyword Filter (common word in the series):</label>
+    <input type="text" id="seriesKeyword" placeholder="e.g. Part, Episode, Guide">
+    <label for="maxScrolls" id="lblMaxScrolls">Scroll Rounds (increase for more posts):</label>
     <input type="number" id="maxScrolls" value="15" min="1" max="60">
     <div class="checkbox-row">
       <input type="checkbox" id="reverseOrder" checked>
-      <label for="reverseOrder" style="margin:0;">පරණ post එකේ ඉඳන් අලුත් එකට සකසන්න</label>
+      <label for="reverseOrder" id="lblReverse" style="margin:0;">Sort oldest to newest</label>
     </div>
-    <button id="extractSeriesBtn" class="action-btn btn-blue">🚀 Series එක Load කර Export කරන්න</button>
+    <button id="extractSeriesBtn" class="action-btn btn-blue">🚀 Load & Export Post Series</button>
   </div>
 
   <div id="status"></div>
+  <div style="text-align:center; margin-top:10px; padding-top:8px; border-top:1px solid #e0e0e0; font-size:11px; color:#666;">
+    <a href="https://ko-fi.com/kasunc" target="_blank" style="color:#e67e22; text-decoration:none; font-weight:bold;">
+      ☕ Support on Ko-fi
+    </a>
+    &nbsp;•&nbsp;
+    <a href="https://github.com/malkasun/fb-comments-series-exporter" target="_blank" style="color:#555; text-decoration:none;">
+      GitHub
+    </a>
+  </div>
   <script src="popup.js"></script>
 </body>
 </html>

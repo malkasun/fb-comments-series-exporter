@@ -19,7 +19,8 @@ Export cleanly to **PDF**, **Microsoft Word (.doc)**, or **Markdown (.md)** — 
 - **100% Local & Private:** No external servers, tracking, or data collection. Read our [Privacy Policy](PRIVACY.md).
 
 ## 📦 Installation
-### Option 1: Chrome Web Store *(Coming Soon)*
+### Option 1: Chrome Web Store
+Install directly from the **[Chrome Web Store](https://chromewebstore.google.com/detail/fb-author-comments-to-pdf/kcaceinjdeehljheabkbheelcahbneee)** with one click!
 Once approved, you will be able to install it directly from the Chrome Web Store with one click.
 
 ### Option 2: Manual / Developer Mode

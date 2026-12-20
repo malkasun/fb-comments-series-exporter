@@ -21,7 +21,6 @@ Export cleanly to **PDF**, **Microsoft Word (.doc)**, or **Markdown (.md)** — 
 ## 📦 Installation
 ### Option 1: Chrome Web Store
 Install directly from the **[Chrome Web Store](https://chromewebstore.google.com/detail/fb-author-comments-to-pdf/kcaceinjdeehljheabkbheelcahbneee)** with one click!
-Once approved, you will be able to install it directly from the Chrome Web Store with one click.
 
 ### Option 2: Manual / Developer Mode
 1. Download the latest ZIP from the [Releases](https://github.com/malkasun/fb-comments-series-exporter/releases) page (or clone this repository).
